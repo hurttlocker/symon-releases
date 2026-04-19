@@ -1,0 +1,147 @@
+/* ==========================================================================
+   Symon — Design Tokens
+   Single source of truth for all visual values.
+   ========================================================================== */
+
+:root {
+  /* Glass */
+  --glass-bg: rgba(255, 255, 255, 0.12);
+  --glass-bg-hover: rgba(255, 255, 255, 0.18);
+  --glass-bg-active: rgba(255, 255, 255, 0.24);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass-border-subtle: rgba(255, 255, 255, 0.08);
+  --glass-blur: 24px;
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  --glass-shadow-elevated: 0 12px 48px rgba(0, 0, 0, 0.18);
+  --glass-inner-glow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+
+  /* Accent — Orb blue palette */
+  --accent: #4058FF;
+  --accent-light: #6B7FFF;
+  --accent-dark: #2A3FCC;
+  --accent-glow: rgba(64, 88, 255, 0.3);
+  --accent-glow-strong: rgba(64, 88, 255, 0.5);
+  --accent-gradient: linear-gradient(135deg, #4058FF, #2A3FCC);
+  --accent-gradient-subtle: linear-gradient(135deg, rgba(64, 88, 255, 0.15), rgba(42, 63, 204, 0.08));
+
+  /* Text */
+  --text-primary: rgba(255, 255, 255, 0.95);
+  --text-secondary: rgba(255, 255, 255, 0.6);
+  --text-tertiary: rgba(255, 255, 255, 0.4);
+  --text-accent: #4ECDC4;
+
+  /* Typography */
+  --font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+  --font-size-xs: 10px;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 20px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --letter-spacing-tight: -0.01em;
+  --letter-spacing-normal: 0;
+
+  /* Spacing */
+  --space-2xs: 2px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+
+  /* Pill Geometry */
+  --pill-width: 100%;
+  --pill-height: 100%;
+  --pill-padding: 0 14px;
+  --pill-radius: 22px;
+  --pill-expanded-radius: 20px;
+  --expanded-height: 180px;
+  --expanded-width: 360px;
+
+  /* Idle Dot */
+  --dot-idle-size: 20px;
+
+  /* Dictation Panel */
+  --panel-width: 500px;
+  --panel-height: auto;
+  --panel-min-height: 120px;
+  --panel-radius: 20px;
+  --panel-padding: 20px 24px 14px;
+  --transcript-font-size: 18px;
+
+  /* Timing */
+  --transition-fast: 150ms cubic-bezier(0.25, 0.1, 0.25, 1);
+  --transition-normal: 250ms cubic-bezier(0.25, 0.1, 0.25, 1);
+  --transition-spring: 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-expand: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-gentle: 600ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Z-index */
+  --z-pill: 9999;
+  --z-panel: 9998;
+  --z-overlay: 9997;
+
+  /* Misc */
+  --dot-size: 8px;
+  --icon-size-sm: 16px;
+  --icon-size-md: 20px;
+  --icon-size-lg: 24px;
+  --button-size: 32px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --glass-bg: rgba(28, 28, 30, 0.55);
+    --glass-bg-hover: rgba(38, 38, 40, 0.62);
+    --glass-bg-active: rgba(48, 48, 50, 0.70);
+    --glass-border: rgba(255, 255, 255, 0.18);
+    --glass-border-subtle: rgba(255, 255, 255, 0.08);
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    --glass-shadow-elevated: 0 12px 48px rgba(0, 0, 0, 0.55);
+    --glass-inner-glow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  :root[data-glass-profile='legacy'] {
+    --glass-bg: rgba(28, 28, 30, 0.68);
+    --glass-bg-hover: rgba(38, 38, 40, 0.74);
+    --glass-bg-active: rgba(48, 48, 50, 0.80);
+    --glass-border: rgba(255, 255, 255, 0.22);
+    --glass-border-subtle: rgba(255, 255, 255, 0.10);
+    --glass-shadow: 0 10px 36px rgba(0, 0, 0, 0.52);
+    --glass-shadow-elevated: 0 14px 52px rgba(0, 0, 0, 0.62);
+    --glass-inner-glow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --glass-bg: rgba(255, 255, 255, 0.72);
+    --glass-bg-hover: rgba(255, 255, 255, 0.82);
+    --glass-bg-active: rgba(255, 255, 255, 0.88);
+    --glass-border: rgba(0, 0, 0, 0.08);
+    --glass-border-subtle: rgba(0, 0, 0, 0.04);
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    --glass-shadow-elevated: 0 12px 48px rgba(0, 0, 0, 0.12);
+    --glass-inner-glow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+    --text-primary: rgba(0, 0, 0, 0.88);
+    --text-secondary: rgba(0, 0, 0, 0.5);
+    --text-tertiary: rgba(0, 0, 0, 0.3);
+    --text-accent: #3BB5AD;
+  }
+
+  :root[data-glass-profile='legacy'] {
+    --glass-bg: rgba(255, 255, 255, 0.82);
+    --glass-bg-hover: rgba(255, 255, 255, 0.88);
+    --glass-bg-active: rgba(255, 255, 255, 0.93);
+    --glass-border: rgba(0, 0, 0, 0.10);
+    --glass-border-subtle: rgba(0, 0, 0, 0.06);
+    --glass-shadow: 0 10px 36px rgba(0, 0, 0, 0.10);
+    --glass-shadow-elevated: 0 14px 52px rgba(0, 0, 0, 0.14);
+  }
+}

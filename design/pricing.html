@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Symon — Pricing</title>
+    <meta
+      name="description"
+      content="Symon Pro — $6.99/mo. Unlimited dictation with intelligent polish, screen reading, memory, automations, and ambient briefs."
+    />
+    <style>
+      :root {
+        --paper: #f6f4f0;
+        --ink: #141414;
+        --secondary: #7a7a7a;
+        --hairline: #d8d4cc;
+        --sky: #88d1f1;
+        --lavender: #b1b4e5;
+        --blush: #f5b8c4;
+        --amber: #f4c977;
+        --coral: #ff6a5c;
+      }
+
+      * { box-sizing: border-box; }
+
+      html { scroll-behavior: smooth; }
+
+      body {
+        margin: 0;
+        font-family: Inter, "Neue Haas Grotesk", "Söhne", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: var(--paper);
+        color: var(--ink);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        overflow-x: hidden;
+      }
+
+      .site {
+        position: relative;
+        min-height: 100vh;
+        isolation: isolate;
+      }
+
+      .site::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(to right, rgba(216, 212, 204, 0.22) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(216, 212, 204, 0.18) 1px, transparent 1px);
+        background-size: 120px 120px;
+        opacity: 0.3;
+        z-index: -2;
+      }
+
+      .grain {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        opacity: 0.028;
+        mix-blend-mode: multiply;
+        z-index: -1;
+      }
+
+      .wrap {
+        width: min(1040px, calc(100vw - 2.5rem));
+        margin: 0 auto;
+      }
+
+      /* ── Header ── */
+      .header {
+        padding: 2rem 0 0.75rem;
+      }
+
+      .header-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.9rem 0;
+        border-bottom: 1px solid rgba(216, 212, 204, 0.78);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+      }
+
+      .brand-orb {
+        width: 1.6rem;
+        height: 1.6rem;
+        border-radius: 44% 56% 52% 48% / 38% 41% 59% 62%;
+        background:
+          radial-gradient(circle at 66% 28%, rgba(255,255,255,0.88), transparent 26%),
+          radial-gradient(circle at 36% 68%, rgba(136,209,241,0.92), transparent 48%),
+          linear-gradient(135deg, #88d1f1, #b1b4e5 46%, #f5b8c4 78%, #f4c977);
+        position: relative;
+      }
+
+      .brand-orb::after {
+        content: "";
+        position: absolute;
+        inset: -0.45rem;
+        border-radius: inherit;
+        filter: blur(12px);
+        background:
+          radial-gradient(circle at 24% 30%, rgba(136,209,241,0.34), transparent 36%),
+          radial-gradient(circle at 72% 66%, rgba(177,180,229,0.34), transparent 32%),
+          radial-gradient(circle at 60% 78%, rgba(245,184,196,0.3), transparent 34%);
+      }
+
+      .brand-name {
+        font-size: 0.86rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--ink);
+        text-decoration: none;
+      }
+
+      .nav {
+        display: flex;
+        gap: 1rem;
+        font-size: 0.8rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .nav a {
+        color: var(--secondary);
+        text-decoration: none;
+      }
+
+      .nav a[aria-current="page"] {
+        color: var(--ink);
+      }
+
+      /* ── Hero ── */
+      .pricing-hero {
+        padding: clamp(3.5rem, 7vw, 6rem) 0 clamp(2.5rem, 5vw, 4rem);
+        border-bottom: 1px solid rgba(216, 212, 204, 0.72);
+      }
+
+      .eyebrow {
+        font-size: 0.73rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--secondary);
+        margin-bottom: 1rem;
+      }
+
+      .pricing-title {
+        margin: 0;
+        font-size: clamp(2.8rem, 7vw, 5.6rem);
+        letter-spacing: -0.07em;
+        line-height: 0.92;
+      }
+
+      .pricing-sub {
+        margin: 1.1rem 0 0;
+        font-size: clamp(1rem, 2vw, 1.2rem);
+        color: var(--secondary);
+        max-width: 38rem;
+        letter-spacing: -0.01em;
+      }
+
+      /* ── Card ── */
+      .pricing-section {
+        padding: clamp(3rem, 6vw, 5rem) 0 clamp(3rem, 6vw, 5.5rem);
+      }
+
+      .pricing-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: clamp(2rem, 5vw, 5rem);
+        align-items: start;
+      }
+
+      .pricing-context {
+        padding-top: 0.25rem;
+      }
+
+      .pricing-context-head {
+        font-size: 0.73rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--secondary);
+        margin-bottom: 1.25rem;
+      }
+
+      .pricing-context p {
+        color: var(--secondary);
+        max-width: 28rem;
+        margin: 0 0 1rem;
+      }
+
+      .pricing-context p:last-child {
+        margin-bottom: 0;
+      }
+
+      /* ── Plan card ── */
+      .plan-card {
+        position: relative;
+        padding: 2.25rem;
+        border: 1px solid rgba(216, 212, 204, 0.8);
+        border-radius: 2rem;
+        background: rgba(255, 255, 255, 0.56);
+        overflow: hidden;
+      }
+
+      .plan-card::before {
+        content: "";
+        position: absolute;
+        inset: 1.5rem auto auto 1.5rem;
+        width: 10rem;
+        height: 10rem;
+        border-radius: 46% 54% 52% 48% / 44% 39% 61% 56%;
+        filter: blur(72px);
+        background:
+          radial-gradient(circle at 22% 28%, rgba(136,209,241,0.64), transparent 36%),
+          radial-gradient(circle at 70% 32%, rgba(177,180,229,0.7), transparent 34%),
+          radial-gradient(circle at 66% 72%, rgba(245,184,196,0.58), transparent 34%);
+        opacity: 0.88;
+        pointer-events: none;
+      }
+
+      .plan-card > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .plan-kicker {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        font-size: 0.76rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--secondary);
+        margin-bottom: 1.5rem;
+      }
+
+      .plan-kicker-dot {
+        width: 0.46rem;
+        height: 0.46rem;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #88d1f1, #b1b4e5 46%, #f5b8c4 78%, #f4c977);
+        flex-shrink: 0;
+      }
+
+      .plan-name {
+        margin: 0 0 0.25rem;
+        font-size: 1.65rem;
+        letter-spacing: -0.04em;
+        line-height: 1;
+      }
+
+      .plan-price-row {
+        display: flex;
+        align-items: baseline;
+        gap: 0.4rem;
+        margin-bottom: 1.75rem;
+      }
+
+      .plan-price {
+        font-size: 3.4rem;
+        font-weight: 600;
+        letter-spacing: -0.06em;
+        line-height: 1;
+        color: var(--ink);
+      }
+
+      .plan-price-unit {
+        font-size: 0.9rem;
+        color: var(--secondary);
+        letter-spacing: -0.01em;
+      }
+
+      .plan-divider {
+        border: 0;
+        border-top: 1px solid rgba(216, 212, 204, 0.7);
+        margin: 0 0 1.5rem;
+      }
+
+      .plan-benefits {
+        list-style: none;
+        margin: 0 0 2rem;
+        padding: 0;
+        display: grid;
+        gap: 0.78rem;
+      }
+
+      .plan-benefits li {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.8rem;
+        font-size: 0.96rem;
+        color: rgba(20, 20, 20, 0.82);
+        line-height: 1.4;
+      }
+
+      .plan-benefits li::before {
+        content: "";
+        flex-shrink: 0;
+        width: 0.54rem;
+        height: 0.54rem;
+        margin-top: 0.42rem;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #88d1f1, #b1b4e5 46%, #f5b8c4 78%, #f4c977);
+      }
+
+      .plan-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 3rem;
+        padding: 0 1.4rem;
+        border-radius: 999px;
+        border: 0;
+        background: var(--coral);
+        color: white;
+        font-weight: 600;
+        font-size: 0.95rem;
+        letter-spacing: -0.01em;
+        text-decoration: none;
+        box-shadow: 0 8px 24px rgba(255, 106, 92, 0.18);
+        width: 100%;
+        margin-bottom: 0.85rem;
+      }
+
+      .plan-cta-note {
+        text-align: center;
+        font-size: 0.8rem;
+        color: var(--secondary);
+        line-height: 1.45;
+        margin: 0;
+      }
+
+      /* ── FAQ strip ── */
+      .faq-section {
+        padding: clamp(2.5rem, 5vw, 4.5rem) 0;
+        border-top: 1px solid rgba(216, 212, 204, 0.72);
+      }
+
+      .faq-label {
+        font-size: 0.73rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--secondary);
+        margin-bottom: 2rem;
+      }
+
+      .faq-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+        gap: 2rem 3rem;
+      }
+
+      .faq-item dt {
+        font-size: 0.94rem;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        margin: 0 0 0.45rem;
+        color: var(--ink);
+      }
+
+      .faq-item dd {
+        margin: 0;
+        font-size: 0.92rem;
+        color: var(--secondary);
+        max-width: 30rem;
+        line-height: 1.55;
+      }
+
+      /* ── Footer ── */
+      .footer {
+        padding: 2.4rem 0 3.2rem;
+        border-top: 1px solid rgba(216, 212, 204, 0.72);
+      }
+
+      .footer-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        color: var(--secondary);
+        font-size: 0.8rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      /* ── Responsive ── */
+      @media (max-width: 840px) {
+        .pricing-layout,
+        .footer-row {
+          grid-template-columns: 1fr;
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .plan-price {
+          font-size: 2.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="site">
+      <svg class="grain" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <defs>
+          <filter id="pricing-grain">
+            <feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="3" stitchTiles="stitch" />
+          </filter>
+        </defs>
+        <rect width="100" height="100" filter="url(#pricing-grain)"></rect>
+      </svg>
+
+      <header class="header">
+        <div class="wrap">
+          <div class="header-bar">
+            <div class="brand">
+              <span class="brand-orb" aria-hidden="true"></span>
+              <span class="brand-name">Symon</span>
+            </div>
+            <nav class="nav">
+              <a href="/">Home</a>
+              <a href="/download">Download</a>
+              <a href="/changelog">Changelog</a>
+              <a href="/pricing" aria-current="page">Pricing</a>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="pricing-hero">
+          <div class="wrap">
+            <div class="eyebrow">Pricing</div>
+            <h1 class="pricing-title">One plan.</h1>
+            <p class="pricing-sub">
+              Symon Pro gives you the full workflow — dictation, readback, memory, automations, and ambient briefs —
+              for a single flat monthly rate.
+            </p>
+          </div>
+        </section>
+
+        <section class="pricing-section">
+          <div class="wrap">
+            <div class="pricing-layout">
+              <div class="pricing-context">
+                <div class="pricing-context-head">(what you get)</div>
+                <p>
+                  Symon is built to stay close to the work, not in the way of it.
+                  The Pro plan is everything in the app: no tiers, no usage caps, no model-select menus.
+                </p>
+                <p>
+                  Subscription is managed inside the desktop app after sign-in.
+                  The download is always free. Your data stays local.
+                </p>
+                <p>
+                  There is no enterprise plan, no annual lock-in, and no free tier with artificial walls.
+                  Cancel any time from account settings inside the app.
+                </p>
+              </div>
+
+              <div class="plan-card">
+                <div class="plan-kicker">
+                  <span class="plan-kicker-dot"></span>
+                  <span>Symon Pro</span>
+                </div>
+
+                <h2 class="plan-name">Pro</h2>
+                <div class="plan-price-row">
+                  <span class="plan-price">$6.99</span>
+                  <span class="plan-price-unit">/ month</span>
+                </div>
+
+                <hr class="plan-divider" />
+
+                <ul class="plan-benefits">
+                  <li>Unlimited dictation with intelligent polish</li>
+                  <li>Screen reading and on-screen Q&amp;A</li>
+                  <li>Memory, automations, and ambient briefs</li>
+                  <li>macOS desktop app, signed and notarized (coming soon)</li>
+                  <li>Cancel any time</li>
+                </ul>
+
+                <a class="plan-cta" href="https://symonsays.run/download">Get Symon Pro</a>
+                <p class="plan-cta-note">Download the app, then sign in to activate your subscription.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="faq-section">
+          <div class="wrap">
+            <div class="faq-label">(questions)</div>
+            <dl class="faq-grid">
+              <div class="faq-item">
+                <dt>How do I subscribe?</dt>
+                <dd>
+                  Download the macOS app, sign in with your account, and activate from the settings panel inside the app.
+                  The website directs you to download first.
+                </dd>
+              </div>
+              <div class="faq-item">
+                <dt>Is there a free trial?</dt>
+                <dd>
+                  There is no formal trial period at launch. Download the app and explore the interface before subscribing.
+                </dd>
+              </div>
+              <div class="faq-item">
+                <dt>Where does my data go?</dt>
+                <dd>
+                  Transcript history, memory, and automation state stay on your machine.
+                  AI polish and screen-reading passes use cloud APIs only when you enable them.
+                </dd>
+              </div>
+              <div class="faq-item">
+                <dt>Can I cancel at any time?</dt>
+                <dd>
+                  Yes. Cancel from the account section inside the app. Billing stops at the end of the current period.
+                  No penalty, no friction.
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="wrap footer-row">
+          <span>(symon pricing)</span>
+          <div style="display:flex;gap:1.4rem;">
+            <a href="/privacy" style="color:var(--secondary);text-decoration:none;font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;">Privacy</a>
+            <a href="/terms" style="color:var(--secondary);text-decoration:none;font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;">Terms</a>
+            <a href="/eula" style="color:var(--secondary);text-decoration:none;font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;">EULA</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="/src/pricing.ts"></script>
+  </body>
+</html>

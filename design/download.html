@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Symon — Download</title>
+    <meta
+      name="description"
+      content="Direct download surface for the latest public Symon macOS release."
+    />
+    <style>
+      :root {
+        --paper: #f6f4f0;
+        --ink: #141414;
+        --secondary: #7a7a7a;
+        --hairline: #d8d4cc;
+        --sky: #88d1f1;
+        --lavender: #b1b4e5;
+        --blush: #f5b8c4;
+        --amber: #f4c977;
+        --coral: #ff6a5c;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: Inter, "Neue Haas Grotesk", "Söhne", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: var(--paper);
+        color: var(--ink);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      .site {
+        min-height: 100vh;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .site::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(to right, rgba(216, 212, 204, 0.22) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(216, 212, 204, 0.18) 1px, transparent 1px);
+        background-size: 120px 120px;
+        opacity: 0.3;
+        z-index: -2;
+      }
+
+      .wrap {
+        width: min(1040px, calc(100vw - 2.5rem));
+        margin: 0 auto;
+      }
+
+      .header {
+        padding: 2rem 0 0.75rem;
+      }
+
+      .header-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.9rem 0;
+        border-bottom: 1px solid rgba(216, 212, 204, 0.78);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+      }
+
+      .brand-orb {
+        width: 1.6rem;
+        height: 1.6rem;
+        border-radius: 44% 56% 52% 48% / 38% 41% 59% 62%;
+        background:
+          radial-gradient(circle at 66% 28%, rgba(255,255,255,0.88), transparent 26%),
+          radial-gradient(circle at 36% 68%, rgba(136,209,241,0.92), transparent 48%),
+          linear-gradient(135deg, #88d1f1, #b1b4e5 46%, #f5b8c4 78%, #f4c977);
+        position: relative;
+      }
+
+      .brand-orb::after {
+        content: "";
+        position: absolute;
+        inset: -0.45rem;
+        border-radius: inherit;
+        filter: blur(12px);
+        background:
+          radial-gradient(circle at 24% 30%, rgba(136,209,241,0.34), transparent 36%),
+          radial-gradient(circle at 72% 66%, rgba(177,180,229,0.34), transparent 32%),
+          radial-gradient(circle at 60% 78%, rgba(245,184,196,0.3), transparent 34%);
+      }
+
+      .brand-name {
+        font-size: 0.86rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--ink);
+      }
+
+      .nav {
+        display: flex;
+        gap: 1rem;
+        font-size: 0.8rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .nav a {
+        color: var(--secondary);
+        text-decoration: none;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+        gap: clamp(2rem, 5vw, 5rem);
+        align-items: center;
+        padding: 4rem 0 4.5rem;
+      }
+
+      .eyebrow {
+        font-size: 0.74rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--secondary);
+        margin-bottom: 1rem;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(3rem, 8vw, 5.8rem);
+        letter-spacing: -0.08em;
+        line-height: 0.92;
+      }
+
+      .hero-copy p,
+      .release-note {
+        max-width: 34rem;
+        color: var(--secondary);
+      }
+
+      .download-card {
+        position: relative;
+        padding: 2rem;
+        border: 1px solid rgba(216, 212, 204, 0.8);
+        border-radius: 2rem;
+        background: rgba(255, 255, 255, 0.56);
+        overflow: hidden;
+      }
+
+      .download-card::before {
+        content: "";
+        position: absolute;
+        inset: 2rem auto auto 2rem;
+        width: 8rem;
+        height: 8rem;
+        border-radius: 46% 54% 52% 48% / 44% 39% 61% 56%;
+        filter: blur(68px);
+        background:
+          radial-gradient(circle at 22% 28%, rgba(136,209,241,0.72), transparent 36%),
+          radial-gradient(circle at 70% 32%, rgba(177,180,229,0.78), transparent 34%),
+          radial-gradient(circle at 66% 72%, rgba(245,184,196,0.66), transparent 34%);
+        opacity: 0.9;
+      }
+
+      .download-card > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .release-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 0.76rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--secondary);
+      }
+
+      .release-dot {
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 999px;
+        background: var(--coral);
+      }
+
+      .release-title {
+        margin: 1rem 0 0.6rem;
+        font-size: 1.55rem;
+        letter-spacing: -0.04em;
+      }
+
+      .release-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem 1.2rem;
+        color: var(--secondary);
+        font-size: 0.84rem;
+        margin-bottom: 1rem;
+      }
+
+      .download-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 3rem;
+        padding: 0 1.2rem;
+        border-radius: 999px;
+        border: 0;
+        background: var(--coral);
+        color: white;
+        font-weight: 600;
+        font-size: 0.95rem;
+        letter-spacing: -0.01em;
+        text-decoration: none;
+        box-shadow: 0 8px 24px rgba(255, 106, 92, 0.18);
+      }
+
+      .download-btn[aria-disabled="true"] {
+        opacity: 0.55;
+        pointer-events: none;
+      }
+
+      .footer {
+        padding: 2.4rem 0 3.2rem;
+        border-top: 1px solid rgba(216, 212, 204, 0.72);
+      }
+
+      .footer-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        color: var(--secondary);
+        font-size: 0.8rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      @media (max-width: 840px) {
+        .hero,
+        .footer-row {
+          grid-template-columns: 1fr;
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="site">
+      <header class="header">
+        <div class="wrap">
+          <div class="header-bar">
+            <div class="brand">
+              <span class="brand-orb" aria-hidden="true"></span>
+              <span class="brand-name">Symon</span>
+            </div>
+            <nav class="nav">
+              <a href="/">Home</a>
+              <a href="/download" aria-current="page">Download</a>
+              <a href="/changelog">Changelog</a>
+              <a href="/pricing">Pricing</a>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      <main class="wrap">
+        <section class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow">Direct Download</div>
+            <h1>One download surface. No GitHub required.</h1>
+            <p>
+              This page is the public handoff point for the latest signed Symon build. When the
+              Apple Developer account and notarized release pipeline are ready, the direct macOS
+              download will live here.
+            </p>
+          </div>
+
+          <div class="download-card">
+            <div class="release-kicker">
+              <span class="release-dot"></span>
+              <span id="release-status">Preparing release</span>
+            </div>
+            <h2 class="release-title" id="release-title">macOS release</h2>
+            <div class="release-meta">
+              <span id="release-version">v0.1.0</span>
+              <span id="release-channel">stable</span>
+              <span id="release-updated">Awaiting notarized build</span>
+            </div>
+            <p class="release-note" id="release-note">
+              Developer-signed direct download will appear here once the Apple Developer account and
+              notarized release pipeline are active.
+            </p>
+            <a class="download-btn" id="download-button" href="#" aria-disabled="true">Download for macOS</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="wrap footer-row">
+          <span>(symon download)</span>
+          <div style="display:flex;gap:1.4rem;">
+            <a href="/privacy" style="color:var(--secondary);text-decoration:none;font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;">Privacy</a>
+            <a href="/terms" style="color:var(--secondary);text-decoration:none;font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;">Terms</a>
+            <a href="/eula" style="color:var(--secondary);text-decoration:none;font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;">EULA</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      const button = document.getElementById('download-button');
+      const status = document.getElementById('release-status');
+      const title = document.getElementById('release-title');
+      const version = document.getElementById('release-version');
+      const channel = document.getElementById('release-channel');
+      const updated = document.getElementById('release-updated');
+      const note = document.getElementById('release-note');
+
+      fetch('/release.json')
+        .then((response) => response.json())
+        .then((release) => {
+          const mac = release?.platforms?.macos;
+          if (!mac) return;
+          title.textContent = mac.title || 'macOS release';
+          version.textContent = `v${release.version || '0.1.0'}`;
+          channel.textContent = release.channel || 'stable';
+          updated.textContent = release.updatedAt || '';
+          note.textContent = mac.notes || '';
+
+          if (mac.downloadUrl) {
+            status.textContent = 'Latest release';
+            button.href = mac.downloadUrl;
+            button.removeAttribute('aria-disabled');
+          } else {
+            status.textContent = 'Preparing release';
+          }
+        })
+        .catch(() => {});
+    </script>
+  </body>
+</html>

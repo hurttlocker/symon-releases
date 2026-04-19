@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Symon — Terms of Service</title>
+    <meta
+      name="description"
+      content="Terms of service for Symon — the macOS dictation and screen-reading app. $6.99/mo, cancel anytime, governed by US law."
+    />
+    <style>
+      :root {
+        --paper: #f6f4f0;
+        --ink: #141414;
+        --secondary: #7a7a7a;
+        --hairline: #d8d4cc;
+        --sky: #88d1f1;
+        --lavender: #b1b4e5;
+        --blush: #f5b8c4;
+        --amber: #f4c977;
+        --coral: #ff6a5c;
+      }
+
+      * { box-sizing: border-box; }
+
+      html { scroll-behavior: smooth; }
+
+      body {
+        margin: 0;
+        font-family: Inter, "Neue Haas Grotesk", "Söhne", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: var(--paper);
+        color: var(--ink);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        overflow-x: hidden;
+      }
+
+      .site {
+        position: relative;
+        min-height: 100vh;
+        isolation: isolate;
+      }
+
+      .site::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(to right, rgba(216, 212, 204, 0.22) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(216, 212, 204, 0.18) 1px, transparent 1px);
+        background-size: 120px 120px;
+        opacity: 0.3;
+        z-index: -2;
+      }
+
+      .grain {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        opacity: 0.028;
+        mix-blend-mode: multiply;
+        z-index: -1;
+      }
+
+      .wrap {
+        width: min(1040px, calc(100vw - 2.5rem));
+        margin: 0 auto;
+      }
+
+      /* ── Header ── */
+      .header {
+        padding: 2rem 0 0.75rem;
+      }
+
+      .header-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.9rem 0;
+        border-bottom: 1px solid rgba(216, 212, 204, 0.78);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+      }
+
+      .brand-orb {
+        width: 1.6rem;
+        height: 1.6rem;
+        border-radius: 44% 56% 52% 48% / 38% 41% 59% 62%;
+        background:
+          radial-gradient(circle at 66% 28%, rgba(255,255,255,0.88), transparent 26%),
+          radial-gradient(circle at 36% 68%, rgba(136,209,241,0.92), transparent 48%),
+          linear-gradient(135deg, #88d1f1, #b1b4e5 46%, #f5b8c4 78%, #f4c977);
+        position: relative;
+      }
+
+      .brand-orb::after {
+        content: "";
+        position: absolute;
+        inset: -0.45rem;
+        border-radius: inherit;
+        filter: blur(12px);
+        background:
+          radial-gradient(circle at 24% 30%, rgba(136,209,241,0.34), transparent 36%),
+          radial-gradient(circle at 72% 66%, rgba(177,180,229,0.34), transparent 32%),
+          radial-gradient(circle at 60% 78%, rgba(245,184,196,0.3), transparent 34%);
+      }
+
+      .brand-name {
+        font-size: 0.86rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--ink);
+        text-decoration: none;
+      }
+
+      .nav {
+        display: flex;
+        gap: 1rem;
+        font-size: 0.8rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .nav a {
+        color: var(--secondary);
+        text-decoration: none;
+      }
+
+      .nav a[aria-current="page"] {
+        color: var(--ink);
+      }
+
+      /* ── Hero ── */
+      .page-hero {
+        padding: clamp(3.5rem, 7vw, 6rem) 0 clamp(2.5rem, 5vw, 4rem);
+        border-bottom: 1px solid rgba(216, 212, 204, 0.72);
+      }
+
+      .eyebrow {
+        font-size: 0.73rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--secondary);
+        margin-bottom: 1rem;
+      }
+
+      .page-title {
+        margin: 0;
+        font-size: clamp(2.8rem, 7vw, 5.6rem);
+        letter-spacing: -0.07em;
+        line-height: 0.92;
+      }
+
+      .page-sub {
+        margin: 1.1rem 0 0;
+        font-size: clamp(1rem, 2vw, 1.2rem);
+        color: var(--secondary);
+        max-width: 38rem;
+        letter-spacing: -0.01em;
+      }
+
+      /* ── Prose body ── */
+      .prose-section {
+        padding: clamp(3rem, 6vw, 5rem) 0 clamp(3rem, 6vw, 5.5rem);
+      }
+
+      .prose {
+        max-width: 680px;
+      }
+
+      .prose h2 {
+        font-size: 1.15rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        margin: 2.8rem 0 0.7rem;
+        color: var(--ink);
+      }
+
+      .prose h2:first-child {
+        margin-top: 0;
+      }
+
+      .prose p {
+        margin: 0 0 1rem;
+        color: rgba(20, 20, 20, 0.78);
+        font-size: 0.97rem;
+        line-height: 1.7;
+      }
+
+      .prose ul {
+        margin: 0 0 1rem;
+        padding-left: 0;
+        list-style: none;
+        display: grid;
+        gap: 0.55rem;
+      }
+
+      .prose ul li {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        font-size: 0.97rem;
+        color: rgba(20, 20, 20, 0.78);
+        line-height: 1.55;
+      }
+
+      .prose ul li::before {
+        content: "";
+        flex-shrink: 0;
+        width: 0.44rem;
+        height: 0.44rem;
+        margin-top: 0.5rem;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #88d1f1, #b1b4e5 46%, #f5b8c4 78%, #f4c977);
+      }
+
+      .prose a {
+        color: var(--ink);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        text-decoration-color: rgba(20, 20, 20, 0.28);
+      }
+
+      .prose a:hover {
+        text-decoration-color: rgba(20, 20, 20, 0.7);
+      }
+
+      .effective-date {
+        display: inline-block;
+        margin-bottom: 2.5rem;
+        font-size: 0.78rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--secondary);
+      }
+
+      /* ── Footer ── */
+      .footer {
+        padding: 2.4rem 0 3.2rem;
+        border-top: 1px solid rgba(216, 212, 204, 0.72);
+      }
+
+      .footer-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        color: var(--secondary);
+        font-size: 0.8rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        flex-wrap: wrap;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 1.4rem;
+      }
+
+      .footer-links a {
+        color: var(--secondary);
+        text-decoration: none;
+        font-size: 0.8rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .footer-links a:hover {
+        color: var(--ink);
+      }
+
+      /* ── Responsive ── */
+      @media (max-width: 840px) {
+        .footer-row {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="site">
+      <svg class="grain" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <defs>
+          <filter id="terms-grain">
+            <feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="3" stitchTiles="stitch" />
+          </filter>
+        </defs>
+        <rect width="100" height="100" filter="url(#terms-grain)"></rect>
+      </svg>
+
+      <header class="header">
+        <div class="wrap">
+          <div class="header-bar">
+            <a href="/" class="brand">
+              <span class="brand-orb" aria-hidden="true"></span>
+              <span class="brand-name">Symon</span>
+            </a>
+            <nav class="nav">
+              <a href="/">Home</a>
+              <a href="/download">Download</a>
+              <a href="/pricing">Pricing</a>
+              <a href="/changelog">Changelog</a>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="page-hero">
+          <div class="wrap">
+            <div class="eyebrow">Legal</div>
+            <h1 class="page-title">Terms of service.</h1>
+            <p class="page-sub">
+              The rules for using Symon. Plain language where possible,
+              necessary legalese where required.
+            </p>
+          </div>
+        </section>
+
+        <section class="prose-section">
+          <div class="wrap">
+            <div class="prose">
+              <span class="effective-date">Effective date: 2026-04-19</span>
+
+              <h2>Definitions</h2>
+              <p>
+                Throughout these terms: <strong>"you"</strong> and <strong>"user"</strong> mean the individual
+                downloading or using the app. <strong>"we"</strong>, <strong>"us"</strong>, and
+                <strong>"Symon"</strong> mean the individual developer operating under the name Symon at
+                symonsays.run. <strong>"Service"</strong> means the Symon macOS desktop application and any
+                associated backend APIs. <strong>"Content"</strong> means any text, audio, or data you process
+                through the Service.
+              </p>
+
+              <h2>License to use the app</h2>
+              <p>
+                Subject to these terms and payment of any applicable subscription fees, Symon grants you a
+                personal, non-exclusive, non-transferable, revocable license to install and use the app on
+                macOS devices you own or control. This license is for personal or internal business use only.
+                You may not sublicense, resell, or distribute the app or any component of it.
+              </p>
+
+              <h2>Subscription</h2>
+              <p>
+                Symon Pro is priced at <strong>$6.99 USD per month</strong>. Billing is handled by Stripe and
+                begins on the date you activate a subscription inside the app. Subscriptions renew
+                automatically at the end of each billing period unless cancelled. Prices may change with at
+                least 30 days' notice delivered by email to the address on your account.
+              </p>
+
+              <h2>Cancellation and refunds</h2>
+              <p>
+                You may cancel your subscription at any time from the account section inside the Symon app or
+                via the Stripe customer portal. Cancellation takes effect at the end of the current billing
+                period. You retain access to Pro features until that date. Subscription fees are non-refundable
+                except where required by applicable law. There are no pro-rated refunds for partial billing
+                periods.
+              </p>
+
+              <h2>Acceptable use</h2>
+              <p>
+                You agree not to:
+              </p>
+              <ul>
+                <li>Reverse-engineer, decompile, or disassemble the app beyond what applicable law expressly permits</li>
+                <li>Resell, sublicense, or redistribute access to the Service or any derived work</li>
+                <li>Circumvent, disable, or interfere with license verification, authentication, or any security feature</li>
+                <li>Use the Service to process Content that you do not have the right to use or share</li>
+                <li>Use the Service in any way that violates applicable law or regulation</li>
+                <li>Attempt to gain unauthorized access to Symon's backend systems</li>
+              </ul>
+
+              <h2>AI output disclaimer</h2>
+              <p>
+                Symon uses AI services (Apple SFSpeechRecognizer, Google Gemini) to process voice and screen
+                content. AI output is inherently probabilistic and may contain errors. Symon makes no guarantee
+                that transcriptions, AI responses, or text polish results are accurate, complete, or fit for any
+                particular purpose. You are responsible for reviewing and correcting AI-generated output before
+                relying on it.
+              </p>
+
+              <h2>Warranty disclaimer</h2>
+              <p>
+                The Service is provided "as is" and "as available" without warranty of any kind. To the maximum
+                extent permitted by applicable law, Symon expressly disclaims all warranties, whether express,
+                implied, or statutory, including but not limited to implied warranties of merchantability,
+                fitness for a particular purpose, and non-infringement. We do not warrant that the Service will
+                be uninterrupted, error-free, or free of harmful components.
+              </p>
+
+              <h2>Limitation of liability</h2>
+              <p>
+                To the maximum extent permitted by applicable law, Symon's total liability to you for any
+                claims arising out of or related to the Service or these terms is limited to the amount you paid
+                for the Service in the twelve months preceding the claim. In no event will Symon be liable for
+                indirect, incidental, special, consequential, or punitive damages, even if advised of the
+                possibility of such damages.
+              </p>
+
+              <h2>Termination</h2>
+              <p>
+                Symon may suspend or terminate your access to the Service immediately, without prior notice or
+                liability, if you breach these terms or fail to pay applicable fees. You may stop using the
+                Service at any time by cancelling your subscription and uninstalling the app. Sections covering
+                warranty disclaimer, limitation of liability, and governing law survive termination.
+              </p>
+
+              <h2>Governing law</h2>
+              <p>
+                These terms are governed by the laws of the Commonwealth of Pennsylvania, United States, without
+                regard to its conflict of law provisions. Any dispute arising from these terms will be resolved
+                in the state or federal courts located in Pennsylvania, and you consent to personal jurisdiction
+                in those courts.
+              </p>
+
+              <h2>Changes to these terms</h2>
+              <p>
+                We may update these terms from time to time. We will notify you by updating the effective date
+                at the top of this page and, for material changes, by sending an email to your account address.
+                Continued use of the Service after the updated terms take effect constitutes acceptance.
+              </p>
+
+              <h2>Contact</h2>
+              <p>
+                Questions about these terms: <a href="mailto:support@symonsays.run">support@symonsays.run</a>.
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="wrap footer-row">
+          <span>(symon terms)</span>
+          <div class="footer-links">
+            <a href="/privacy">Privacy</a>
+            <a href="/terms" aria-current="page">Terms</a>
+            <a href="/eula">EULA</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="/src/terms.ts"></script>
+  </body>
+</html>

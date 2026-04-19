@@ -1,0 +1,1479 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Symon — Hold. Speak. Done.</title>
+    <meta
+      name="description"
+      content="Symon is a voice workflow utility for macOS. Hold Fn to speak, release to paste, read text back aloud, and keep memory, history, and automations close to the work."
+    />
+    <style>
+      :root {
+        --paper: #f6f4f0;
+        --ink: #141414;
+        --secondary: #7a7a7a;
+        --hairline: #d8d4cc;
+        --sky: #88d1f1;
+        --lavender: #b1b4e5;
+        --blush: #f5b8c4;
+        --amber: #f4c977;
+        --coral: #ff6a5c;
+        --section-gutter: clamp(1.25rem, 3vw, 2.75rem);
+        --content-width: min(1240px, calc(100vw - 2 * var(--section-gutter)));
+        --hero-wave-height: min(12vh, 132px);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: Inter, "Neue Haas Grotesk", "Söhne", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: var(--paper);
+        color: var(--ink);
+        line-height: 1.58;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        overflow-x: hidden;
+      }
+
+      .site {
+        position: relative;
+        isolation: isolate;
+      }
+
+      .site::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(to right, rgba(216, 212, 204, 0.22) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(216, 212, 204, 0.18) 1px, transparent 1px),
+          radial-gradient(circle at 1px 1px, rgba(20, 20, 20, 0.12) 1px, transparent 0);
+        background-size: 120px 120px, 120px 120px, 24px 24px;
+        opacity: 0.38;
+        z-index: -3;
+      }
+
+      .grain {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        opacity: 0.028;
+        mix-blend-mode: multiply;
+        z-index: -2;
+      }
+
+      .wrap {
+        width: var(--content-width);
+        margin: 0 auto;
+      }
+
+      .header {
+        padding: 2rem 0 0.75rem;
+      }
+
+      .header-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.9rem 0;
+        border-bottom: 1px solid rgba(216, 212, 204, 0.78);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+      }
+
+      .brand-orb {
+        width: 1.6rem;
+        height: 1.6rem;
+        border-radius: 44% 56% 52% 48% / 38% 41% 59% 62%;
+        background:
+          radial-gradient(circle at 66% 28%, rgba(255,255,255,0.88), transparent 26%),
+          radial-gradient(circle at 36% 68%, rgba(136,209,241,0.92), transparent 48%),
+          linear-gradient(135deg, #88d1f1, #b1b4e5 46%, #f5b8c4 78%, #f4c977);
+        position: relative;
+      }
+
+      .brand-orb::after {
+        content: "";
+        position: absolute;
+        inset: -0.45rem;
+        border-radius: inherit;
+        filter: blur(12px);
+        background:
+          radial-gradient(circle at 24% 30%, rgba(136,209,241,0.34), transparent 36%),
+          radial-gradient(circle at 72% 66%, rgba(177,180,229,0.34), transparent 32%),
+          radial-gradient(circle at 60% 78%, rgba(245,184,196,0.3), transparent 34%);
+      }
+
+      .brand-name {
+        font-size: 0.86rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--ink);
+      }
+
+      .nav {
+        display: flex;
+        gap: 1rem;
+        font-size: 0.8rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .nav a {
+        color: var(--secondary);
+        text-decoration: none;
+      }
+
+      .section {
+        position: relative;
+        padding: clamp(4rem, 8vw, 7.5rem) 0;
+        border-top: 1px solid rgba(216, 212, 204, 0.72);
+      }
+
+      .section:first-of-type {
+        border-top: 0;
+      }
+
+      .section-head {
+        margin-bottom: 1.75rem;
+      }
+
+      .section-label {
+        display: inline-block;
+        font-size: 0.73rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--secondary);
+        margin-bottom: 0.85rem;
+      }
+
+      .section-title {
+        max-width: 10ch;
+        font-size: clamp(2rem, 4vw, 3.9rem);
+        letter-spacing: -0.05em;
+        line-height: 0.98;
+        margin: 0;
+      }
+
+      .section-copy {
+        max-width: 36rem;
+        font-size: 1rem;
+        color: var(--secondary);
+        margin-top: 1rem;
+      }
+
+      .hero {
+        padding: clamp(2rem, 5vw, 3rem) 0 clamp(4rem, 8vw, 6rem);
+        border-top: 0;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+        gap: clamp(2rem, 5vw, 5rem);
+        align-items: start;
+      }
+
+      .hero-mark {
+        font-size: 0.73rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--secondary);
+        margin-bottom: 1.3rem;
+      }
+
+      .hero-title {
+        font-size: clamp(4rem, 12vw, 8.8rem);
+        line-height: 0.9;
+        letter-spacing: -0.08em;
+        margin: 0;
+      }
+
+      .hero-thesis {
+        margin: 1rem 0 0;
+        font-size: clamp(1.2rem, 2vw, 1.65rem);
+        color: var(--secondary);
+        letter-spacing: -0.03em;
+      }
+
+      .hero-wave {
+        position: relative;
+        margin: 2.4rem 0 1.9rem;
+        min-height: var(--hero-wave-height);
+        display: flex;
+        align-items: center;
+      }
+
+      .hero-wave svg {
+        width: 100%;
+        height: var(--hero-wave-height);
+        overflow: visible;
+      }
+
+      .hero-wave path {
+        animation: breathe 4s ease-in-out infinite;
+        transform-origin: center;
+      }
+
+      .shortcut-row {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .shortcut-helper {
+        font-size: 0.88rem;
+        color: var(--secondary);
+        letter-spacing: -0.01em;
+      }
+
+      .micro-label {
+        font-size: 0.8rem;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: var(--secondary);
+      }
+
+      .keycaps {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        position: relative;
+      }
+
+      .keycaps::after {
+        content: "";
+        width: 0.55rem;
+        height: 0.55rem;
+        border-radius: 999px;
+        background: var(--coral);
+        box-shadow: 0 0 0 0 rgba(255, 106, 92, 0.28);
+        opacity: 0;
+        transform: scale(0.65);
+        transition: opacity 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+      }
+
+      .keycaps:hover::after {
+        opacity: 1;
+        transform: scale(1);
+        box-shadow: 0 0 0 8px rgba(255, 106, 92, 0.12);
+      }
+
+      .keycap,
+      .inline-keycap {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 2.6rem;
+        padding: 0.58rem 0.82rem;
+        border: 1px solid rgba(20, 20, 20, 0.1);
+        border-radius: 0.82rem;
+        font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+        font-size: 0.88rem;
+        color: var(--ink);
+        background: rgba(255, 255, 255, 0.46);
+      }
+
+      .inline-keycap {
+        min-width: auto;
+        padding: 0.28rem 0.55rem;
+        border-radius: 0.65rem;
+        font-size: 0.8rem;
+        vertical-align: middle;
+      }
+
+      .shortcut-plus {
+        font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+        font-size: 0.92rem;
+        color: var(--secondary);
+      }
+
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 3rem;
+        padding: 0 1.2rem;
+        border-radius: 999px;
+        border: 0;
+        background: var(--coral);
+        color: white;
+        font-weight: 600;
+        font-size: 0.95rem;
+        letter-spacing: -0.01em;
+        text-decoration: none;
+        box-shadow: 0 8px 24px rgba(255, 106, 92, 0.18);
+      }
+
+      .hero-actions {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-top: 2rem;
+      }
+
+      .pricing-pill {
+        display: inline-flex;
+        align-items: center;
+        height: 2.2rem;
+        padding: 0 0.85rem;
+        border-radius: 999px;
+        border: 1px solid rgba(20, 20, 20, 0.12);
+        background: rgba(255, 255, 255, 0.54);
+        color: var(--secondary);
+        font-size: 0.78rem;
+        letter-spacing: 0.06em;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+      }
+
+      .pricing-pill:hover {
+        border-color: rgba(20, 20, 20, 0.22);
+        color: var(--ink);
+        background: rgba(255, 255, 255, 0.78);
+      }
+
+      .hero-aside {
+        position: relative;
+        min-height: 27rem;
+      }
+
+      .hero-stage {
+        position: absolute;
+        inset: 0;
+        border: 1px solid rgba(216, 212, 204, 0.8);
+        border-radius: 2.4rem;
+        background:
+          radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.56)),
+          radial-gradient(circle at 1px 1px, rgba(20, 20, 20, 0.08) 1px, transparent 0);
+        background-size: auto, 10px 10px;
+        overflow: hidden;
+      }
+
+      .hero-stage::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0));
+      }
+
+      .hero-stage__glow {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 10rem;
+        height: 10rem;
+        transform: translate(-50%, -56%);
+        border-radius: 46% 54% 52% 48% / 44% 39% 61% 56%;
+        filter: blur(88px);
+        background:
+          radial-gradient(circle at 20% 28%, rgba(136,209,241,0.72), transparent 36%),
+          radial-gradient(circle at 70% 30%, rgba(177,180,229,0.78), transparent 34%),
+          radial-gradient(circle at 66% 74%, rgba(245,184,196,0.66), transparent 34%);
+        opacity: 0.92;
+      }
+
+      .hero-stage__states {
+        position: absolute;
+        inset: 0;
+      }
+
+      .hero-state {
+        position: absolute;
+        border: 1px solid rgba(20, 20, 20, 0.06);
+        background: rgba(255, 255, 255, 0.5);
+        backdrop-filter: blur(18px);
+        box-shadow: 0 18px 34px rgba(20, 20, 20, 0.07);
+      }
+
+      .hero-state--idle {
+        left: 50%;
+        top: 4.2rem;
+        width: 4.3rem;
+        height: 3.3rem;
+        transform: translateX(-50%);
+        border-radius: 1.7rem;
+        display: grid;
+        place-items: center;
+      }
+
+      .hero-state--listening,
+      .hero-state--release {
+        left: 10%;
+        right: 10%;
+        min-height: 4.1rem;
+        border-radius: 999px;
+        display: flex;
+        align-items: center;
+        gap: 0.95rem;
+        padding: 0.85rem 1rem;
+      }
+
+      .hero-state--listening {
+        top: 10.2rem;
+      }
+
+      .hero-state--release {
+        top: 15.8rem;
+        background: rgba(255, 255, 255, 0.68);
+      }
+
+      .hero-orb-slot {
+        width: 2rem;
+        height: 2rem;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+
+      .hero-orb-slot--idle {
+        width: 2.35rem;
+        height: 2.35rem;
+      }
+
+      .hero-state__copy {
+        display: flex;
+        flex-direction: column;
+        gap: 0.18rem;
+        min-width: 0;
+      }
+
+      .hero-state__label {
+        font-size: 0.56rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: rgba(20, 20, 20, 0.46);
+      }
+
+      .hero-state__text {
+        font-size: 0.96rem;
+        letter-spacing: -0.025em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .hero-state__wave {
+        flex: 1;
+        height: 1.4rem;
+        border-radius: 999px;
+        background:
+          linear-gradient(90deg, rgba(255,255,255,0.05), rgba(255,255,255,0.14)),
+          linear-gradient(90deg, rgba(136,209,241,0.72), rgba(177,180,229,0.8) 45%, rgba(245,184,196,0.78) 72%, rgba(244,201,119,0.76));
+        mask:
+          radial-gradient(circle at 5% 50%, #000 12%, transparent 13%) 0 0 / 16px 100%,
+          linear-gradient(#000 0 0);
+        animation: breathe 4s ease-in-out infinite;
+        opacity: 0.88;
+      }
+
+      .hero-state__meta {
+        margin-left: auto;
+        font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+        font-size: 0.72rem;
+        color: rgba(20, 20, 20, 0.42);
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: clamp(1.75rem, 4vw, 4rem);
+        align-items: start;
+      }
+
+      .copy-block {
+        max-width: 27rem;
+      }
+
+      .copy-block h3 {
+        margin: 0 0 1rem;
+        font-size: 1.9rem;
+        line-height: 1.04;
+        letter-spacing: -0.045em;
+      }
+
+      .copy-block p {
+        margin: 0;
+        color: var(--secondary);
+      }
+
+      .diagram,
+      .readback-panel,
+      .spectrum-panel {
+        position: relative;
+        min-height: 22rem;
+        border: 1px solid rgba(216, 212, 204, 0.78);
+        border-radius: 2rem;
+        background: rgba(255, 255, 255, 0.56);
+        overflow: hidden;
+      }
+
+      .diagram {
+        padding: 2.25rem;
+      }
+
+      .diagram svg,
+      .spectrum-panel svg {
+        width: 100%;
+        height: 100%;
+      }
+
+      .text-output {
+        position: absolute;
+        right: 2.4rem;
+        top: 3rem;
+        width: min(20rem, 42%);
+        font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+        font-size: 0.93rem;
+        color: var(--ink);
+      }
+
+      .text-output code {
+        display: block;
+        white-space: pre-wrap;
+        line-height: 1.65;
+      }
+
+      .readback-panel {
+        display: grid;
+        grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+      }
+
+      .readback-copy {
+        padding: 2.25rem;
+        border-right: 1px solid rgba(216, 212, 204, 0.7);
+      }
+
+      .readback-copy p {
+        max-width: 26rem;
+        margin: 0;
+        font-size: 1.04rem;
+        color: var(--secondary);
+      }
+
+      .highlighted {
+        background: linear-gradient(180deg, rgba(244, 201, 119, 0.32), rgba(244, 201, 119, 0.18));
+        color: var(--ink);
+        padding: 0.08rem 0.14rem;
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
+      }
+
+      .readback-atmosphere {
+        position: relative;
+        display: grid;
+        place-items: center;
+        padding: 2rem;
+      }
+
+      .blob {
+        position: absolute;
+        width: min(20rem, 88%);
+        aspect-ratio: 1.05;
+        border-radius: 44% 56% 52% 48% / 38% 41% 59% 62%;
+        filter: blur(86px);
+        opacity: 0.86;
+      }
+
+      .blob--readback {
+        background:
+          radial-gradient(circle at 25% 28%, rgba(136, 209, 241, 0.9), transparent 34%),
+          radial-gradient(circle at 64% 35%, rgba(177, 180, 229, 0.92), transparent 32%),
+          radial-gradient(circle at 68% 74%, rgba(245, 184, 196, 0.92), transparent 36%),
+          radial-gradient(circle at 38% 66%, rgba(244, 201, 119, 0.82), transparent 28%);
+      }
+
+      .readback-phrase {
+        position: relative;
+        z-index: 1;
+        max-width: 16rem;
+        font-size: clamp(1.4rem, 3vw, 2.3rem);
+        letter-spacing: -0.05em;
+        line-height: 1.06;
+        text-align: left;
+      }
+
+      .spectrum-panel {
+        padding: 2.4rem;
+      }
+
+      .spectrum-note {
+        position: absolute;
+        left: 2.4rem;
+        bottom: 2.2rem;
+        color: var(--secondary);
+        font-size: 0.92rem;
+      }
+
+      .privacy-block {
+        display: grid;
+        grid-template-columns: minmax(0, 0.68fr) minmax(0, 1.32fr);
+        gap: clamp(2rem, 4vw, 4rem);
+        align-items: start;
+      }
+
+      .quote {
+        margin: 0;
+        font-family: "Tiempos Text", "Source Serif 4", "Iowan Old Style", Georgia, serif;
+        font-size: clamp(2rem, 5vw, 4rem);
+        line-height: 1.05;
+        letter-spacing: -0.045em;
+        max-width: 14ch;
+      }
+
+      .quote-mark {
+        display: block;
+        font-size: 0.8rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--secondary);
+        margin-bottom: 1rem;
+        font-family: Inter, sans-serif;
+      }
+
+      .privacy-ambient {
+        position: relative;
+        min-height: 16rem;
+      }
+
+      .privacy-ambient::before {
+        content: "";
+        position: absolute;
+        inset: 1rem auto auto 0;
+        width: min(18rem, 80%);
+        aspect-ratio: 1;
+        border-radius: 48% 52% 40% 60% / 46% 36% 64% 54%;
+        filter: blur(92px);
+        opacity: 0.44;
+        background:
+          radial-gradient(circle at 30% 40%, rgba(177, 180, 229, 0.88), transparent 34%),
+          radial-gradient(circle at 64% 68%, rgba(245, 184, 196, 0.72), transparent 28%);
+      }
+
+      .privacy-copy {
+        position: relative;
+        z-index: 1;
+        max-width: 30rem;
+        margin-top: 4rem;
+        color: var(--secondary);
+      }
+
+      .section-head--surfaces {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 1.6rem;
+      }
+
+      .rail-toolbar {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        flex-shrink: 0;
+      }
+
+      .rail-toolbar__hint {
+        margin: 0;
+        max-width: 18rem;
+        font-size: 0.82rem;
+        line-height: 1.45;
+        color: var(--secondary);
+      }
+
+      .rail-nav {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+      }
+
+      .rail-nav__button {
+        width: 3rem;
+        height: 3rem;
+        border-radius: 999px;
+        border: 1px solid rgba(20, 20, 20, 0.1);
+        background: rgba(255, 255, 255, 0.64);
+        color: var(--ink);
+        font-size: 1.1rem;
+        line-height: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition:
+          transform 160ms ease,
+          background 160ms ease,
+          border-color 160ms ease,
+          opacity 160ms ease;
+      }
+
+      .rail-nav__button:hover:not(:disabled) {
+        transform: translateY(-1px);
+        background: rgba(255, 255, 255, 0.86);
+        border-color: rgba(20, 20, 20, 0.14);
+      }
+
+      .rail-nav__button:disabled {
+        opacity: 0.38;
+        cursor: default;
+      }
+
+      .rail-shell {
+        position: relative;
+        width: var(--content-width);
+        margin: 0 auto;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 0 0 0.9rem;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scroll-behavior: smooth;
+      }
+
+      .rail-shell::-webkit-scrollbar {
+        height: 0.55rem;
+      }
+
+      .rail-shell::-webkit-scrollbar-thumb {
+        background: rgba(20, 20, 20, 0.14);
+        border-radius: 999px;
+      }
+
+      .rail-track {
+        display: flex;
+        align-items: stretch;
+        gap: 1.35rem;
+        width: max-content;
+        padding-bottom: 0.9rem;
+      }
+
+      .rail-card {
+        --rail-card-width: min(36rem, calc(100vw - 5rem));
+        position: relative;
+        width: var(--rail-card-width);
+        min-height: 26rem;
+        padding: 1.75rem 1.75rem 1.55rem;
+        border: 1px solid rgba(216, 212, 204, 0.88);
+        border-radius: 2rem;
+        background:
+          radial-gradient(circle at top left, rgba(255,255,255,0.86), rgba(255,255,255,0.64)),
+          radial-gradient(circle at 1px 1px, rgba(20,20,20,0.06) 1px, transparent 0);
+        background-size: auto, 12px 12px;
+        box-shadow: 0 18px 36px rgba(20, 20, 20, 0.06);
+        scroll-snap-align: start;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+      }
+
+      .rail-card--wide {
+        --rail-card-width: min(40rem, calc(100vw - 5rem));
+      }
+
+      .rail-card::before {
+        content: "";
+        position: absolute;
+        inset: auto -14% -18% auto;
+        width: 15rem;
+        height: 15rem;
+        border-radius: 50%;
+        filter: blur(64px);
+        background:
+          radial-gradient(circle at 25% 30%, rgba(136,209,241,0.34), transparent 42%),
+          radial-gradient(circle at 64% 42%, rgba(177,180,229,0.34), transparent 38%),
+          radial-gradient(circle at 62% 78%, rgba(245,184,196,0.3), transparent 38%);
+        pointer-events: none;
+      }
+
+      .rail-card__eyebrow {
+        position: relative;
+        z-index: 1;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.72rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--secondary);
+      }
+
+      .rail-card__title {
+        position: relative;
+        z-index: 1;
+        margin: 1rem 0 0;
+        font-size: 2rem;
+        line-height: 0.98;
+        letter-spacing: -0.05em;
+        max-width: 11ch;
+      }
+
+      .rail-card__copy {
+        position: relative;
+        z-index: 1;
+        margin: 0.9rem 0 0;
+        color: var(--secondary);
+        max-width: 25rem;
+      }
+
+      .rail-card__list {
+        position: relative;
+        z-index: 1;
+        margin: 1.25rem 0 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 0.72rem;
+      }
+
+      .rail-card__list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        color: rgba(20, 20, 20, 0.82);
+      }
+
+      .rail-card__list li::before {
+        content: "";
+        flex-shrink: 0;
+        width: 0.58rem;
+        height: 0.58rem;
+        margin-top: 0.46rem;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #88d1f1, #b1b4e5 46%, #f5b8c4 78%, #f4c977);
+      }
+
+      .rail-card__line {
+        position: relative;
+        height: 2rem;
+        opacity: 0.92;
+        margin-top: auto;
+        padding-top: 1.45rem;
+      }
+
+      .rail-card__line svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .rail-progress {
+        display: flex;
+        justify-content: center;
+        padding: 0 0 0.15rem;
+      }
+
+      .rail-progress__track {
+        position: relative;
+        width: min(22rem, 46vw);
+        height: 0.22rem;
+        border-radius: 999px;
+        background: rgba(20, 20, 20, 0.08);
+        overflow: hidden;
+      }
+
+      .rail-progress__bar {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 22%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #88d1f1, #b1b4e5 40%, #f5b8c4 72%, #f4c977);
+        transition: width 220ms ease, transform 220ms ease;
+      }
+
+      .footer {
+        padding: 2.6rem 0 4rem;
+        border-top: 1px solid rgba(216, 212, 204, 0.72);
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: 2rem;
+        align-items: end;
+      }
+
+      .footer-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.2rem;
+        align-items: center;
+        color: var(--secondary);
+        font-size: 0.8rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .footer-meta .stamp {
+        font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+        text-transform: none;
+        letter-spacing: 0.02em;
+        font-size: 0.8rem;
+      }
+
+      .subscribe {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        justify-content: flex-end;
+        border-bottom: 1px solid rgba(20, 20, 20, 0.18);
+        padding-bottom: 0.55rem;
+      }
+
+      .subscribe label {
+        font-size: 0.78rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--secondary);
+      }
+
+      .subscribe input {
+        width: min(26rem, 100%);
+        border: 0;
+        background: transparent;
+        color: var(--ink);
+        font: inherit;
+        font-size: 0.98rem;
+        padding: 0;
+        outline: none;
+      }
+
+      .subscribe input::placeholder {
+        color: rgba(122, 122, 122, 0.75);
+      }
+
+      @keyframes breathe {
+        0%, 100% {
+          transform: translateY(0) scaleY(1) scaleX(1);
+          opacity: 0.88;
+        }
+        50% {
+          transform: translateY(-4px) scaleY(1.06) scaleX(1.01);
+          opacity: 1;
+        }
+      }
+
+      @media (max-width: 1024px) {
+        .hero-grid,
+        .layout,
+        .privacy-block,
+        .footer-grid,
+        .readback-panel {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-aside {
+          min-height: 24rem;
+        }
+
+        .text-output {
+          position: static;
+          width: auto;
+          margin-top: 1.5rem;
+        }
+
+        .readback-copy {
+          border-right: 0;
+          border-bottom: 1px solid rgba(216, 212, 204, 0.7);
+        }
+
+        .subscribe {
+          justify-content: flex-start;
+        }
+
+        .section-head--surfaces {
+          align-items: start;
+          flex-direction: column;
+        }
+
+        .rail-toolbar {
+          width: 100%;
+          justify-content: space-between;
+        }
+
+        .rail-progress__track {
+          width: min(24rem, 58vw);
+        }
+      }
+
+      @media (max-width: 720px) {
+        .hero-title {
+          letter-spacing: -0.06em;
+        }
+
+        .section {
+          padding: 3.3rem 0;
+        }
+
+        .stack-shell {
+          border-radius: 1.8rem;
+        }
+        .diagram,
+        .readback-panel,
+        .spectrum-panel {
+          border-radius: 1.4rem;
+        }
+
+        .diagram,
+        .readback-copy,
+        .spectrum-panel {
+          padding: 1.4rem;
+        }
+
+        .subscribe {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .rail-shell {
+          width: var(--content-width);
+        }
+
+        .rail-card {
+          --rail-card-width: min(26rem, calc(100vw - 3.25rem));
+          min-height: 23rem;
+          border-radius: 1.5rem;
+        }
+
+        .rail-toolbar {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .rail-toolbar__hint {
+          max-width: none;
+        }
+
+        .rail-nav {
+          display: none;
+        }
+
+        .rail-progress__track {
+          width: min(12rem, 44vw);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="site">
+      <svg class="grain" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <defs>
+          <filter id="grain-filter">
+            <feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="3" stitchTiles="stitch" />
+            <feColorMatrix
+              type="matrix"
+              values="1 0 0 0 0
+                      0 1 0 0 0
+                      0 0 1 0 0
+                      0 0 0 1 0"
+            />
+          </filter>
+        </defs>
+        <rect width="100" height="100" filter="url(#grain-filter)"></rect>
+      </svg>
+
+      <header class="header">
+        <div class="wrap">
+          <div class="header-bar">
+            <div class="brand">
+              <span class="brand-orb" aria-hidden="true"></span>
+              <span class="brand-name">Symon</span>
+            </div>
+            <nav class="nav">
+              <a href="/">Home</a>
+              <a href="/download">Download</a>
+              <a href="/changelog">Changelog</a>
+              <a href="/pricing">Pricing</a>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero section">
+          <div class="wrap hero-grid">
+            <div>
+              <div class="hero-mark">01 — LISTEN</div>
+              <h1 class="hero-title">Symon</h1>
+              <p class="hero-thesis">Hold. Speak. Done.</p>
+
+              <div class="hero-wave" aria-hidden="true">
+                <svg viewBox="0 0 1280 180" fill="none">
+                  <defs>
+                    <linearGradient id="voice-gradient" x1="0%" y1="50%" x2="100%" y2="50%">
+                      <stop offset="0%" stop-color="#88D1F1" />
+                      <stop offset="34%" stop-color="#B1B4E5" />
+                      <stop offset="72%" stop-color="#F5B8C4" />
+                      <stop offset="100%" stop-color="#F4C977" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M0 94.5C88 85.5 120 62 194 62C254 62 284 112.5 342 112.5C396 112.5 437 72 490 72C551 72 567 121 638 121C704 121 723 57 801 57C880 57 900 118.5 969 118.5C1034 118.5 1074 84 1128 84C1187 84 1226 102 1280 94.5"
+                    stroke="url(#voice-gradient)"
+                    stroke-width="28"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+
+              <div class="shortcut-row">
+                <span class="micro-label">(hold)</span>
+                <div class="keycaps">
+                  <span class="keycap">fn</span>
+                </div>
+                <span class="shortcut-helper">For pinned dictation, use <span class="inline-keycap">fn</span> + <span class="inline-keycap">space</span>.</span>
+              </div>
+
+              <div class="hero-actions">
+                <a class="cta" href="/download">Download for macOS</a>
+                <a href="/pricing" class="pricing-pill">Symon Pro · $6.99/mo</a>
+              </div>
+            </div>
+
+            <aside class="hero-aside" aria-hidden="true">
+              <div class="hero-stage">
+                <div class="hero-stage__glow"></div>
+                <div class="hero-stage__states">
+                  <div class="hero-state hero-state--idle">
+                    <div class="hero-orb-slot hero-orb-slot--idle" id="landing-orb-idle"></div>
+                  </div>
+                  <div class="hero-state hero-state--listening">
+                    <div class="hero-orb-slot" id="landing-orb-listening"></div>
+                    <div class="hero-state__copy">
+                      <span class="hero-state__label">(hold)</span>
+                      <span class="hero-state__text">Ship the cleaner version after lunch.</span>
+                    </div>
+                    <div class="hero-state__wave"></div>
+                  </div>
+                  <div class="hero-state hero-state--release">
+                    <div class="hero-state__copy">
+                      <span class="hero-state__label">(release)</span>
+                      <span class="hero-state__text">Polishes, then lands in the app you were already using.</span>
+                    </div>
+                    <span class="hero-state__meta">done</span>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="wrap">
+            <div class="section-head">
+              <div class="section-label">02 — DICTATION</div>
+            </div>
+
+            <div class="layout">
+              <div class="copy-block">
+                <h3>Hold to speak.</h3>
+                <p>
+                  Symon stays quiet until you ask. Hold <span class="inline-keycap">fn</span>, say what you mean,
+                  release, and the line lands in the app you were already using. For longer pinned dictation,
+                  use <span class="inline-keycap">fn</span> + <span class="inline-keycap">space</span>.
+                  You can say <span class="inline-keycap">new line</span>, <span class="inline-keycap">new paragraph</span>,
+                  or <span class="inline-keycap">scratch that</span> without breaking flow.
+                </p>
+              </div>
+
+              <div class="diagram" aria-hidden="true">
+                <svg viewBox="0 0 780 360" fill="none">
+                  <defs>
+                    <linearGradient id="voice-gradient-inline" x1="0%" y1="50%" x2="100%" y2="50%">
+                      <stop offset="0%" stop-color="#88D1F1" />
+                      <stop offset="34%" stop-color="#B1B4E5" />
+                      <stop offset="72%" stop-color="#F5B8C4" />
+                      <stop offset="100%" stop-color="#F4C977" />
+                    </linearGradient>
+                    <linearGradient id="voice-fade" x1="0%" y1="50%" x2="100%" y2="50%">
+                      <stop offset="0%" stop-color="#88D1F1" stop-opacity="0.95" />
+                      <stop offset="100%" stop-color="#88D1F1" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M42 146C88 141 100 116 140 116C179 116 196 176 234 176C272 176 286 104 334 104C384 104 394 194 454 194"
+                    stroke="url(#voice-gradient-inline)"
+                    stroke-width="22"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M438 194C492 194 518 132 563 132C615 132 632 176 684 176C712 176 733 164 760 156"
+                    stroke="url(#voice-fade)"
+                    stroke-width="16"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <line x1="467" y1="80" x2="467" y2="270" stroke="rgba(216,212,204,0.88)" stroke-width="1" />
+                  <line x1="495" y1="80" x2="495" y2="270" stroke="rgba(216,212,204,0.52)" stroke-width="1" />
+                  <line x1="523" y1="80" x2="523" y2="270" stroke="rgba(216,212,204,0.52)" stroke-width="1" />
+                </svg>
+                <div class="text-output">
+                  <div class="micro-label">(release)</div>
+                  <code>We can ship the draft this afternoon if the copy stays clean.</code>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="wrap">
+            <div class="section-head">
+              <div class="section-label">03 — READBACK</div>
+            </div>
+
+            <div class="layout">
+              <div class="copy-block">
+                <h3>Highlight, and it reads.</h3>
+                <p>
+                  Need a paragraph back in your ear? Select the sentence and ask Symon, or trigger
+                  screen reading when you want the visible page read back. No export. No extra app.
+                  Just the current thought, lifted gently out of the page.
+                </p>
+              </div>
+
+              <div class="readback-panel">
+                <div class="readback-copy">
+                  <p>
+                    Symon lives best inside the work itself: a sentence drafted in Notes, a reply in Mail,
+                    a commit message in Terminal. <span class="highlighted">Highlight one line and it comes back as calm speech, with the rest of the page left alone.</span>
+                  </p>
+                </div>
+                <div class="readback-atmosphere">
+                  <div class="blob blob--readback"></div>
+                  <div class="readback-phrase">
+                    Highlight one line and it comes back as calm speech.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="wrap">
+            <div class="section-head">
+              <div class="section-label">04 — ROUTING</div>
+            </div>
+
+            <div class="layout">
+              <div class="copy-block">
+                <h3>Real-time first. Heavier only when needed.</h3>
+                <p>
+                  Apple Speech handles the live pass. Symon can hand the sentence to a stronger
+                  cleanup pass when you enable it, and screen reading can pull in a vision layer
+                  when you ask for it. The bias stays the same: keep the first response fast, and
+                  only reach for more when the sentence deserves it.
+                </p>
+              </div>
+
+              <div class="spectrum-panel">
+                <svg viewBox="0 0 760 360" fill="none" aria-hidden="true">
+                  <line x1="90" y1="100" x2="650" y2="100" stroke="rgba(216,212,204,0.9)" stroke-width="1" />
+                  <line x1="370" y1="70" x2="370" y2="292" stroke="rgba(216,212,204,0.9)" stroke-width="1" />
+                  <line x1="90" y1="260" x2="650" y2="260" stroke="rgba(216,212,204,0.7)" stroke-width="1" stroke-dasharray="4 10" />
+                  <circle cx="430" cy="134" r="10" fill="#FF6A5C" />
+                  <circle cx="430" cy="134" r="19" fill="rgba(255,106,92,0.12)" />
+                  <text x="90" y="84" font-size="16" fill="#7A7A7A" font-family="Inter, sans-serif">FAST</text>
+                  <text x="603" y="84" font-size="16" fill="#7A7A7A" font-family="Inter, sans-serif">ACCURATE</text>
+                  <text x="90" y="286" font-size="16" fill="#7A7A7A" font-family="Inter, sans-serif">LOCAL</text>
+                  <text x="598" y="286" font-size="16" fill="#7A7A7A" font-family="Inter, sans-serif">CLOUD</text>
+                  <text x="450" y="138" font-size="18" fill="#141414" font-family="Inter, sans-serif">Symon default</text>
+                </svg>
+                <div class="spectrum-note">A quiet spectrum, not a spec sheet.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="wrap">
+            <div class="section-head section-head--surfaces">
+              <div>
+                <div class="section-label">05 — SURFACES</div>
+                <h2 class="section-title">More than the pill.</h2>
+                <p class="section-copy">
+                  The floating pill is the entry point. Underneath it, Symon already has longer writing,
+                  readback, memory, visible history, and post-dictation setup surfaces that stay close to the work.
+                </p>
+              </div>
+              <div class="rail-toolbar">
+                <p class="rail-toolbar__hint">
+                  Desktop cue: use the arrows or scroll over the section to move sideways through the stack.
+                </p>
+                <div class="rail-nav" aria-label="Surface navigation">
+                  <button class="rail-nav__button" type="button" data-rail-prev aria-label="Previous surface">←</button>
+                  <button class="rail-nav__button" type="button" data-rail-next aria-label="Next surface">→</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rail-shell" aria-label="Symon features" data-surface-rail>
+            <div class="rail-track">
+              <article class="rail-card rail-card--wide">
+                <span class="rail-card__eyebrow">(voice)</span>
+                <h3 class="rail-card__title">Instant capture, or a longer lane when you need it.</h3>
+                <p class="rail-card__copy">
+                  Symon can stay feather-light for quick thoughts, then stretch into a pinned writing lane without turning into a separate drafting app.
+                </p>
+                <ul class="rail-card__list">
+                  <li>Hold <span class="inline-keycap">fn</span> for instant dictation into the app you were already using</li>
+                  <li>Use <span class="inline-keycap">fn</span> + <span class="inline-keycap">space</span> when the sentence needs a more deliberate panel</li>
+                  <li>Voice commands like “scratch that,” “new line,” and “new paragraph”</li>
+                  <li>Optional AI polish before paste</li>
+                </ul>
+                <div class="rail-card__line" aria-hidden="true">
+                  <svg viewBox="0 0 280 28" fill="none" preserveAspectRatio="none">
+                    <path d="M6 16C28 14 34 8 53 8C72 8 80 21 100 21C120 21 127 6 151 6C176 6 180 22 209 22C235 22 244 10 274 16" stroke="url(#voice-gradient-inline)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </div>
+              </article>
+
+              <article class="rail-card rail-card--wide">
+                <span class="rail-card__eyebrow">(readback)</span>
+                <h3 class="rail-card__title">Text can come back toward you, too.</h3>
+                <p class="rail-card__copy">
+                  Symon is not only a way to send words out. It can also pull selected text or the visible page back into your ear when reading is the faster interface.
+                </p>
+                <ul class="rail-card__list">
+                  <li>Speak selected text without leaving the page</li>
+                  <li>Read the visible screen with pause, skip, and speed controls</li>
+                  <li>Uses the same ambient surface instead of opening a separate player</li>
+                </ul>
+                <div class="rail-card__line" aria-hidden="true">
+                  <svg viewBox="0 0 280 28" fill="none" preserveAspectRatio="none">
+                    <path d="M6 18C26 18 35 10 57 10C79 10 86 18 108 18C128 18 136 6 157 6C177 6 186 18 208 18C229 18 240 10 274 10" stroke="url(#voice-gradient-inline)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </div>
+              </article>
+
+              <article class="rail-card rail-card--wide">
+                <span class="rail-card__eyebrow">(memory)</span>
+                <h3 class="rail-card__title">Useful residue stays close.</h3>
+                <p class="rail-card__copy">
+                  Polished dictation does not have to vanish after paste. Symon can keep what mattered, what is open, and where you should pick back up.
+                </p>
+                <ul class="rail-card__list">
+                  <li>Memories and extracted action items</li>
+                  <li>Session brief, Morning Brief, and Resume Brief</li>
+                  <li>Review, lock, and complete what matters later</li>
+                </ul>
+                <div class="rail-card__line" aria-hidden="true">
+                  <svg viewBox="0 0 280 28" fill="none" preserveAspectRatio="none">
+                    <path d="M7 16C34 16 42 7 67 7C90 7 99 20 124 20C149 20 159 9 186 9C213 9 221 19 247 19C257 19 264 17 274 15" stroke="url(#voice-gradient-inline)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </div>
+              </article>
+
+              <article class="rail-card rail-card--wide">
+                <span class="rail-card__eyebrow">(history)</span>
+                <h3 class="rail-card__title">History should stay legible, not invisible.</h3>
+                <p class="rail-card__copy">
+                  When Symon uses extra processing, it does not have to become invisible infrastructure. The app keeps a visible record of what happened and what it cost.
+                </p>
+                <ul class="rail-card__list">
+                  <li>Copyable transcript history with processing, latency, and token detail</li>
+                  <li>Words, WPM, streaks, top apps, and time saved</li>
+                  <li>A local record of how the workflow is actually being used</li>
+                </ul>
+                <div class="rail-card__line" aria-hidden="true">
+                  <svg viewBox="0 0 280 28" fill="none" preserveAspectRatio="none">
+                    <path d="M6 20C34 20 42 12 66 12C91 12 96 5 124 5C150 5 157 22 186 22C213 22 221 10 248 10C258 10 266 12 274 14" stroke="url(#voice-gradient-inline)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </div>
+              </article>
+
+              <article class="rail-card rail-card--wide">
+                <span class="rail-card__eyebrow">(workflow)</span>
+                <h3 class="rail-card__title">Automation and setup live in the same system.</h3>
+                <p class="rail-card__copy">
+                  The hot path stays lean, but the surrounding surfaces are still part of the product. Symon’s control panel carries setup, previews, automation, and appearance in one place.
+                </p>
+                <ul class="rail-card__list">
+                  <li>Trigger on dictation, memory, action-item, or reading events</li>
+                  <li>Send to webhooks, daily notes, inbox files, or Reminders</li>
+                  <li>Preview lab for listening, polishing, reading, panels, and briefs</li>
+                  <li>Permission repair, AI setup, and advanced controls in one place</li>
+                </ul>
+                <div class="rail-card__line" aria-hidden="true">
+                  <svg viewBox="0 0 280 28" fill="none" preserveAspectRatio="none">
+                    <path d="M5 15C22 15 30 7 50 7C72 7 78 21 102 21C127 21 136 8 158 8C182 8 191 19 214 19C237 19 247 10 275 10" stroke="url(#voice-gradient-inline)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </div>
+              </article>
+            </div>
+            <div class="rail-progress" aria-hidden="true">
+              <div class="rail-progress__track">
+                <span class="rail-progress__bar" data-rail-progress></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="wrap privacy-block">
+            <div>
+              <div class="section-label">06 — PRIVACY</div>
+            </div>
+            <div>
+              <blockquote class="quote">
+                <span class="quote-mark">(privacy)</span>
+                Your history stays local. Cloud help is explicit.
+              </blockquote>
+              <div class="privacy-ambient">
+                <div class="privacy-copy">
+                  Symon keeps transcript history, memory, stats, and automation state on your machine.
+                  AI polish, ambient briefs, and screen-reading layers are configurable and only run when
+                  you choose to enable them. Privacy is not a decorative section here. It is part of the product contract.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="wrap footer-grid">
+          <div class="footer-meta">
+            <span>(symon)</span>
+            <span>(build v0.1.0)</span>
+            <span class="stamp">2026-04-17 21:00 EDT</span>
+            <a href="/changelog" style="color: inherit; text-decoration: none;">(changelog)</a>
+            <a href="/privacy" style="color: inherit; text-decoration: none;">(privacy)</a>
+            <a href="/terms" style="color: inherit; text-decoration: none;">(terms)</a>
+            <a href="/eula" style="color: inherit; text-decoration: none;">(eula)</a>
+          </div>
+
+          <form class="subscribe" id="subscribe">
+            <label for="email">(subscribe)</label>
+            <input id="email" type="email" placeholder="your@email.com" />
+          </form>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="/src/landing.ts"></script>
+  </body>
+</html>

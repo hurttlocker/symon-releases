@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Symon — Changelog</title>
+    <meta name="description" content="Git-synced public changelog for Symon releases and shipped product work." />
+    <style>
+      :root {
+        --paper: #f6f4f0;
+        --ink: #141414;
+        --secondary: #7a7a7a;
+        --hairline: #d8d4cc;
+        --sky: #88d1f1;
+        --lavender: #b1b4e5;
+        --blush: #f5b8c4;
+        --amber: #f4c977;
+        --coral: #ff6a5c;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: Inter, "Neue Haas Grotesk", "Söhne", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: var(--paper);
+        color: var(--ink);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      .site {
+        position: relative;
+        min-height: 100vh;
+        overflow: hidden;
+      }
+
+      .site::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(to right, rgba(216, 212, 204, 0.2) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(216, 212, 204, 0.16) 1px, transparent 1px);
+        background-size: 120px 120px;
+        opacity: 0.34;
+        z-index: -2;
+      }
+
+      .grain {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0.028;
+        pointer-events: none;
+        mix-blend-mode: multiply;
+        z-index: -1;
+      }
+
+      .wrap {
+        width: min(1040px, calc(100vw - 2.5rem));
+        margin: 0 auto;
+      }
+
+      .header {
+        padding: 2rem 0 2.75rem;
+      }
+
+      .header-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.9rem 0;
+        border-bottom: 1px solid rgba(216, 212, 204, 0.78);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+      }
+
+      .brand-orb {
+        width: 1.6rem;
+        height: 1.6rem;
+        border-radius: 44% 56% 52% 48% / 38% 41% 59% 62%;
+        background:
+          radial-gradient(circle at 66% 28%, rgba(255,255,255,0.88), transparent 26%),
+          radial-gradient(circle at 36% 68%, rgba(136,209,241,0.92), transparent 48%),
+          linear-gradient(135deg, #88d1f1, #b1b4e5 46%, #f5b8c4 78%, #f4c977);
+        position: relative;
+      }
+
+      .brand-orb::after {
+        content: "";
+        position: absolute;
+        inset: -0.45rem;
+        border-radius: inherit;
+        filter: blur(12px);
+        background:
+          radial-gradient(circle at 24% 30%, rgba(136,209,241,0.34), transparent 36%),
+          radial-gradient(circle at 72% 66%, rgba(177,180,229,0.34), transparent 32%),
+          radial-gradient(circle at 60% 78%, rgba(245,184,196,0.3), transparent 34%);
+      }
+
+      .brand-name {
+        font-size: 0.86rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--ink);
+      }
+
+      .nav {
+        display: flex;
+        gap: 1rem;
+        font-size: 0.8rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .nav a {
+        color: var(--secondary);
+        text-decoration: none;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: clamp(2rem, 5vw, 5rem);
+        align-items: end;
+        padding-bottom: 3rem;
+      }
+
+      .eyebrow {
+        font-size: 0.74rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--secondary);
+        margin-bottom: 1rem;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(3rem, 8vw, 6rem);
+        letter-spacing: -0.08em;
+        line-height: 0.92;
+      }
+
+      .hero-copy p {
+        max-width: 30rem;
+        margin: 1.1rem 0 0;
+        color: var(--secondary);
+      }
+
+      .hero-aside {
+        min-height: 11rem;
+        display: grid;
+        align-items: end;
+      }
+
+      .hero-wave {
+        position: relative;
+        height: 9rem;
+      }
+
+      .hero-wave::before {
+        content: "";
+        position: absolute;
+        inset: 1.4rem 0 0;
+        border-radius: 46% 54% 51% 49% / 40% 45% 55% 60%;
+        filter: blur(74px);
+        background:
+          radial-gradient(circle at 24% 34%, rgba(136,209,241,0.72), transparent 34%),
+          radial-gradient(circle at 50% 42%, rgba(177,180,229,0.72), transparent 34%),
+          radial-gradient(circle at 72% 58%, rgba(245,184,196,0.66), transparent 32%),
+          radial-gradient(circle at 50% 70%, rgba(244,201,119,0.56), transparent 26%);
+      }
+
+      .hero-wave svg {
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
+
+      .timeline {
+        border-top: 1px solid rgba(216, 212, 204, 0.78);
+      }
+
+      .entry {
+        display: grid;
+        grid-template-columns: 160px minmax(0, 1fr);
+        gap: 2rem;
+        padding: 2rem 0;
+        border-bottom: 1px solid rgba(216, 212, 204, 0.6);
+      }
+
+      .entry-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        color: var(--secondary);
+        font-size: 0.82rem;
+      }
+
+      .entry-version {
+        font-size: 0.98rem;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .entry-sha {
+        font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+        text-transform: none;
+        letter-spacing: 0.04em;
+        font-size: 0.76rem;
+      }
+
+      .entry-body h2 {
+        margin: 0 0 0.75rem;
+        font-size: 1.55rem;
+        letter-spacing: -0.04em;
+      }
+
+      .entry-body p {
+        margin: 0 0 1rem;
+        max-width: 42rem;
+        color: var(--secondary);
+      }
+
+      .entry-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.58rem;
+      }
+
+      .entry-list li {
+        position: relative;
+        padding-left: 1rem;
+      }
+
+      .entry-list li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.68rem;
+        width: 0.34rem;
+        height: 0.34rem;
+        border-radius: 999px;
+        background: var(--coral);
+      }
+
+      .empty-state {
+        padding: 2rem 0;
+        color: var(--secondary);
+      }
+
+      .footer {
+        padding: 2.3rem 0 3.4rem;
+      }
+
+      .footer-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        color: var(--secondary);
+        font-size: 0.8rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .footer-row .stamp {
+        font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+        text-transform: none;
+        letter-spacing: 0.02em;
+      }
+
+      @media (max-width: 840px) {
+        .hero,
+        .entry,
+        .footer-row {
+          grid-template-columns: 1fr;
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .hero-aside {
+          min-height: 8rem;
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="site">
+      <svg class="grain" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <defs>
+          <filter id="changelog-grain">
+            <feTurbulence type="fractalNoise" baseFrequency="1.12" numOctaves="3" stitchTiles="stitch" />
+          </filter>
+        </defs>
+        <rect width="100" height="100" filter="url(#changelog-grain)"></rect>
+      </svg>
+
+      <header class="header">
+        <div class="wrap">
+          <div class="header-bar">
+            <div class="brand">
+              <span class="brand-orb" aria-hidden="true"></span>
+              <span class="brand-name">Symon</span>
+            </div>
+            <nav class="nav">
+              <a href="/">Home</a>
+              <a href="/download">Download</a>
+              <a href="/changelog" aria-current="page">Changelog</a>
+              <a href="/pricing">Pricing</a>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      <main class="wrap">
+        <section class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow">Build Notes</div>
+            <h1>Quiet shipping notes, in public.</h1>
+            <p id="hero-summary">
+              This page is the public mirror surface for shipped Symon changes.
+            </p>
+          </div>
+          <div class="hero-aside">
+            <div class="hero-wave" aria-hidden="true">
+              <svg viewBox="0 0 960 180" fill="none">
+                <defs>
+                  <linearGradient id="changelog-wave" x1="0%" y1="50%" x2="100%" y2="50%">
+                    <stop offset="0%" stop-color="#88D1F1" />
+                    <stop offset="34%" stop-color="#B1B4E5" />
+                    <stop offset="72%" stop-color="#F5B8C4" />
+                    <stop offset="100%" stop-color="#F4C977" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M0 100C72 100 110 68 162 68C214 68 252 132 316 132C381 132 408 58 470 58C540 58 566 128 636 128C690 128 724 86 782 86C846 86 878 104 960 100"
+                  stroke="url(#changelog-wave)"
+                  stroke-width="22"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <section class="timeline" id="timeline">
+          <div class="empty-state">Loading synced history…</div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="wrap footer-row">
+          <span>(symon changelog)</span>
+          <div style="display:flex;gap:1.4rem;align-items:center;">
+            <span class="stamp" id="footer-stamp">syncing from git…</span>
+            <a href="/privacy" style="color:var(--secondary);text-decoration:none;font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;">Privacy</a>
+            <a href="/terms" style="color:var(--secondary);text-decoration:none;font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;">Terms</a>
+            <a href="/eula" style="color:var(--secondary);text-decoration:none;font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;">EULA</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="/src/changelog.ts"></script>
+  </body>
+</html>

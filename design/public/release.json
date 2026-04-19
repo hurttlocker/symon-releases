@@ -1,0 +1,14 @@
+{
+  "productName": "Symon",
+  "channel": "stable",
+  "version": "0.1.0",
+  "status": "coming_soon",
+  "updatedAt": "2026-04-17T21:30:00-04:00",
+  "platforms": {
+    "macos": {
+      "title": "macOS release",
+      "notes": "Developer-signed direct download will appear here once the Apple Developer account and notarized release pipeline are active.",
+      "downloadUrl": ""
+    }
+  }
+}
